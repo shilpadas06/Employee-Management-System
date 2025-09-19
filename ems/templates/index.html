@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">Employee List</h2>
+<a href="/add" class="btn btn-success mb-3">+ Add Employee</a>
+<table class="table table-bordered table-dark">
+  <thead>
+    <tr>
+      <th>ID</th><th>Name</th><th>Email</th><th>Job</th><th>Salary</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for emp in employees %}
+    <tr>
+      <td>{{ emp[0] }}</td>
+      <td>{{ emp[1] }}</td>
+      <td>{{ emp[2] }}</td>
+      <td>{{ emp[3] }}</td>
+      <td>{{ emp[4] }}</td>
+      <td>
+        <a href="/update/{{ emp[0] }}" class="btn btn-warning btn-sm">Edit</a>
+        <a href="/delete/{{ emp[0] }}" class="btn btn-danger btn-sm">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
